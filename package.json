@@ -1,0 +1,90 @@
+{
+  "name": "@kylecodes/logger",
+  "version": "0.1.0",
+  "description": "Structured logger with implicit per-request context via AsyncLocalStorage, isomorphic Node/browser behavior, and env-driven level/format.",
+  "license": "MIT",
+  "author": "Kyle Muldoon",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KyleCodes/logger.git"
+  },
+  "homepage": "https://github.com/KyleCodes/logger#readme",
+  "bugs": "https://github.com/KyleCodes/logger/issues",
+  "keywords": [
+    "logger",
+    "logging",
+    "structured",
+    "context",
+    "AsyncLocalStorage",
+    "traceId",
+    "json",
+    "typescript"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./context": {
+      "browser": {
+        "types": "./dist/context/browser.d.ts",
+        "default": "./dist/context/browser.js"
+      },
+      "default": {
+        "types": "./dist/context/node.d.ts",
+        "default": "./dist/context/node.js"
+      }
+    },
+    "./console-transport": {
+      "types": "./dist/transports/console.d.ts",
+      "default": "./dist/transports/console.js"
+    },
+    "./format": {
+      "types": "./dist/format.d.ts",
+      "default": "./dist/format.js"
+    },
+    "./levels": {
+      "types": "./dist/levels.d.ts",
+      "default": "./dist/levels.js"
+    },
+    "./runtime": {
+      "types": "./dist/runtime.d.ts",
+      "default": "./dist/runtime.js"
+    },
+    "./types": {
+      "types": "./dist/types.d.ts",
+      "default": "./dist/types.js"
+    },
+    "./env": {
+      "types": "./dist/env.d.ts",
+      "default": "./dist/env.js"
+    }
+  },
+  "browser": {
+    "./dist/context/node.js": "./dist/context/browser.js"
+  },
+  "files": [
+    "dist",
+    "src",
+    "!src/__tests__"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run clean && npm run build && bun test"
+  },
+  "devDependencies": {
+    "bun-types": "^1.3.0",
+    "typescript": "^5.5.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
